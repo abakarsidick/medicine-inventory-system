@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+
+{% block content %}
+    <h1>Stock history</h1>
+
+    {% if transactions %}
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Medicine</th>
+            <th>Action</th>
+            <th>Quantity</th>
+            <th>Done by</th>
+        </tr>
+        {% for t in transactions %}
+        <tr>
+            <td>{{ t['transaction_date'] }}</td>
+            <td>{{ t['medicine_name'] }}</td>
+            <td>{{ 'Stock in' if t['transaction_type'] == 'IN' else 'Stock out' }}</td>
+            <td>{{ t['quantity'] }}</td>
+            <td>{{ t['performed_by'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+        <p>No stock movements yet.</p>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Stock{% endblock %}
+
+{% block content %}
+    <h1>Record stock movement</h1>
+
+    <form method="POST" class="form-card">
+        <label>Medicine</label>
+        <select name="medicine_id" required>
+            <option value="">-- Choose medicine --</option>
+            {% for m in medicines %}
+                <option value="{{ m['id'] }}">{{ m['name'] }} (in stock: {{ m['quantity'] }})</option>
+            {% endfor %}
+        </select>
+
+        <label>Action</label>
+        <select name="transaction_type" required>
+            <option value="IN">Stock in (received)</option>
+            <option value="OUT">Stock out (dispensed)</option>
+        </select>
+
+        <label>Quantity</label>
+        <input type="number" name="quantity" min="1" required>
+
+        <button type="submit">Save</button>
+    </form>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+    <h1>Welcome, {{ session['full_name'] }}</h1>
+
+    <div class="cards">
+        <a class="card card-blue" href="{{ url_for('medicines') }}">
+            <span class="card-number">{{ total }}</span>
+            <span class="card-label">Total medicines</span>
+        </a>
+        <div class="card card-orange">
+            <span class="card-number">{{ low_stock|length }}</span>
+            <span class="card-label">Low stock</span>
+        </div>
+        <div class="card card-yellow">
+            <span class="card-number">{{ expiring|length }}</span>
+            <span class="card-label">Expiring within {{ warning_days }} days</span>
+        </div>
+        <div class="card card-red">
+            <span class="card-number">{{ expired|length }}</span>
+            <span class="card-label">Expired</span>
+        </div>
+    </div>
+
+    <h2>Low stock alerts</h2>
+    {% if low_stock %}
+    <table>
+        <tr><th>Medicine</th><th>Quantity</th><th>Minimum stock</th></tr>
+        {% for m in low_stock %}
+        <tr>
+            <td>{{ m['name'] }}</td>
+            <td>{{ m['quantity'] }}</td>
+            <td>{{ m['minimum_stock'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+        <p>No low stock medicines.</p>
+    {% endif %}
+
+    <h2>Expiring soon</h2>
+    {% if expiring %}
+    <table>
+        <tr><th>Medicine</th><th>Expiry date</th><th>Days left</th></tr>
+        {% for m in expiring %}
+        <tr>
+            <td>{{ m['name'] }}</td>
+            <td>{{ m['expiry_date'] }}</td>
+            <td>{{ m['days_left'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+        <p>No medicines are close to expiry.</p>
+    {% endif %}
+
+    <h2>Expired medicines</h2>
+    {% if expired %}
+    <table>
+        <tr><th>Medicine</th><th>Expiry date</th><th>Days since expiry</th></tr>
+        {% for m in expired %}
+        <tr>
+            <td>{{ m['name'] }}</td>
+            <td>{{ m['expiry_date'] }}</td>
+            <td>{{ -m['days_left'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+        <p>No expired medicines.</p>
+    {% endif %}
+{% endblock %}

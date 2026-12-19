@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Medicines{% endblock %}
+
+{% block content %}
+    <div class="page-header">
+        <h1>Medicines</h1>
+        <a class="button" href="{{ url_for('add_medicine') }}">+ Add medicine</a>
+    </div>
+
+    <form method="GET" class="search-form">
+        <input type="text" name="search" placeholder="Search by name or category" value="{{ search }}">
+        <button type="submit">Search</button>
+        <a href="{{ url_for('medicines') }}">Clear</a>
+    </form>
+
+    {% if medicines %}
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Batch</th>
+            <th>Quantity</th>
+            <th>Minimum stock</th>
+            <th>Expiry date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        {% for m in medicines %}
+        <tr>
+            <td>{{ m['name'] }}</td>
+            <td>{{ m['category'] }}</td>
+            <td>{{ m['batch_number'] }}</td>
+            <td>{{ m['quantity'] }}</td>
+            <td>{{ m['minimum_stock'] }}</td>
+            <td>{{ m['expiry_date'] }}</td>
+            <td>
+                {% if m['is_expired'] %}<span class="badge badge-red">Expired</span>{% endif %}
+                {% if m['is_expiring'] %}<span class="badge badge-yellow">Expiring soon</span>{% endif %}
+                {% if m['is_low'] %}<span class="badge badge-orange">Low stock</span>{% endif %}
+                {% if not m['is_expired'] and not m['is_expiring'] and not m['is_low'] %}
+                    <span class="badge badge-green">OK</span>
+                {% endif %}
+            </td>
+            <td>
+                <a href="{{ url_for('edit_medicine', medicine_id=m['id']) }}">Edit</a>
+                <form method="POST"
+                      action="{{ url_for('delete_medicine', medicine_id=m['id']) }}"
+                      class="inline-form"
+                      onsubmit="return confirm('Delete this medicine?');">
+                    <button type="submit" class="danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+        <p>No medicines found.</p>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+
+{% block content %}
+    <div class="page-header">
+        <h1>Inventory report</h1>
+        <div class="no-print">
+            <button class="button-inline" onclick="window.print()">Print</button>
+            <a class="button" href="{{ url_for('download_report') }}">Download</a>
+        </div>
+    </div>
+
+    <p>Nyarugenge District Hospital Pharmacy. Generated on {{ generated }}</p>
+
+    <h2>Summary</h2>
+    <table class="summary-table">
+        <tr><td>Total medicines</td><td>{{ total }}</td></tr>
+        <tr><td>Total units in stock</td><td>{{ total_units }}</td></tr>
+        <tr><td>Medicines with low stock</td><td>{{ low_count }}</td></tr>
+        <tr><td>Medicines expiring soon</td><td>{{ expiring_count }}</td></tr>
+        <tr><td>Expired medicines</td><td>{{ expired_count }}</td></tr>
+        <tr><td>Total units received (stock in)</td><td>{{ received }}</td></tr>
+        <tr><td>Total units dispensed (stock out)</td><td>{{ dispensed }}</td></tr>
+    </table>
+
+    <h2>Full inventory</h2>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Batch</th>
+            <th>Quantity</th>
+            <th>Minimum stock</th>
+            <th>Expiry date</th>
+            <th>Status</th>
+        </tr>
+        {% for m in medicines %}
+        <tr>
+            <td>{{ m['name'] }}</td>
+            <td>{{ m['category'] }}</td>
+            <td>{{ m['batch_number'] }}</td>
+            <td>{{ m['quantity'] }}</td>
+            <td>{{ m['minimum_stock'] }}</td>
+            <td>{{ m['expiry_date'] }}</td>
+            <td>{{ m['status'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+{% endblock %}

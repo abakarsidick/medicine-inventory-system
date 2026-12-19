@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Medicine form{% endblock %}
+
+{% block content %}
+    <h1>{{ 'Edit medicine' if medicine else 'Add medicine' }}</h1>
+
+    <form method="POST" class="form-card">
+        <label>Medicine name</label>
+        <input type="text" name="name" value="{{ medicine['name'] if medicine else '' }}" required>
+
+        <label>Category (example: Antibiotic)</label>
+        <input type="text" name="category" value="{{ medicine['category'] if medicine else '' }}">
+
+        <label>Batch number</label>
+        <input type="text" name="batch_number" value="{{ medicine['batch_number'] if medicine else '' }}">
+
+        <label>Quantity in stock</label>
+        <input type="number" name="quantity" min="0" value="{{ medicine['quantity'] if medicine else 0 }}" required>
+
+        <label>Minimum stock level</label>
+        <input type="number" name="minimum_stock" min="0" value="{{ medicine['minimum_stock'] if medicine else 10 }}" required>
+
+        <label>Expiry date</label>
+        <input type="date" name="expiry_date" value="{{ medicine['expiry_date'] if medicine else '' }}" required>
+
+        <button type="submit">Save</button>
+    </form>
+{% endblock %}
